@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER GRAIN | Future Market</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- 1. SETUP TEMA NEON (CYBERPUNK) --- */
+        :root {
+            --bg-dark: #0f172a;       /* Hitam Kebiruan */
+            --card-bg: rgba(30, 41, 59, 0.7); /* Transparan */
+            --neon-cyan: #00f3ff;     /* Biru Neon */
+            --neon-green: #00ff88;    /* Hijau Neon */
+            --text-light: #e2e8f0;    /* Putih Tulang */
+            --glow: 0 0 10px rgba(0, 243, 255, 0.5); /* Efek Cahaya */
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-light); 
+            font-family: 'Poppins', sans-serif; 
+            padding-bottom: 100px;
+            /* Latar belakang grid futuristik halus */
+            background-image: radial-gradient(circle at 10% 20%, rgba(0, 243, 255, 0.05) 0%, transparent 20%);
+        }
+
+        /* --- 2. NAVBAR (MENU ATAS) --- */
+        nav {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 1.5rem 5%; 
+            background: rgba(15, 23, 42, 0.9); /* Semi transparan */
+            backdrop-filter: blur(10px);        /* Efek blur kaca */
+            border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+            position: sticky; top: 0; z-index: 100;
+        }
+        
+        .logo { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 1.5rem; 
+            font-weight: 700; 
+            color: var(--neon-cyan);
+            text-shadow: var(--glow); 
+            letter-spacing: 2px;
+        }
+
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        
+        /* Tombol Ganti Bahasa */
+        .lang-switch {
+            background: transparent;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            padding: 5px 10px; border-radius: 5px; cursor: pointer;
+            font-family: 'Orbitron', sans-serif; font-size: 0.8rem;
+            transition: 0.3s;
+        }
+        .lang-switch:hover { background: var(--neon-cyan); color: black; box-shadow: var(--glow); }
+
+        /* Icon Keranjang */
+        .cart-icon { position: relative; cursor: pointer; font-size: 1.4rem; color: var(--neon-cyan); transition: 0.3s; }
+        .cart-icon:hover { text-shadow: var(--glow); transform: scale(1.1); }
+        .cart-count { 
+            position: absolute; top: -5px; right: -10px; 
+            background: var(--neon-green); color: #000; font-weight:bold;
+            font-size: 0.7rem; padding: 2px 6px; border-radius: 5px;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* --- 3. HEADER (JUDUL BESAR) --- */
+        header { 
+            text-align: center; padding: 4rem 1rem; 
+            background: linear-gradient(180deg, rgba(0,243,255,0.05) 0%, transparent 100%);
+            margin-bottom: 3rem; 
+        }
+        header h1 { 
+            font-family: 'Orbitron', sans-serif; font-size: 3rem; 
+            background: -webkit-linear-gradient(#fff, #94a3b8);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        header p { color: #94a3b8; letter-spacing: 1px; }
+
+        /* --- 4. ADMIN PANEL (INPUT PRODUK) --- */
+        .admin-panel {
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            backdrop-filter: blur(15px);
+            max-width: 800px; margin: -50px auto 50px; 
+            padding: 25px; border-radius: 15px; 
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.1);
+            position: relative; z-index: 10;
+        }
+        .admin-panel h3 { 
+            margin-bottom: 20px; color: var(--neon-cyan); 
+            font-family: 'Orbitron', sans-serif; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; 
+        }
+        .form-group { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        
+        .form-input { 
+            flex: 1; padding: 12px; 
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.2); 
+            border-radius: 8px; color: white; outline: none; transition: 0.3s;
+        }
+        .form-input:focus { border-color: var(--neon-cyan); box-shadow: var(--glow); }
+
+        .btn-add { 
+            background: linear-gradient(45deg, #00c6ff, #0072ff); 
+            color: white; border: none; padding: 12px 25px; border-radius: 8px; 
+            cursor: pointer; font-weight: bold; font-family: 'Orbitron', sans-serif;
+            transition: 0.3s; width: 100%;
+        }
+        .btn-add:hover { transform: translateY(-2px); box-shadow: 0 0 20px #0072ff; }
+
+        /* --- 5. GRID PRODUK --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 1rem; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+
+        .card { 
+            background: #1e293b; border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px; overflow: hidden; transition: 0.3s; position: relative;
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--neon-cyan); box-shadow: 0 0 25px rgba(0, 243, 255, 0.2); }
+        
+        /* Gambar Produk */
+        .card-img { height: 200px; width: 100%; overflow: hidden; position: relative; background: #000; }
+        .card-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .card:hover .card-img img { transform: scale(1.1); } /* Zoom effect */
+        
+        .card-body { padding: 1.5rem; position: relative; }
+        .card-body h4 { font-size: 1.1rem; margin-bottom: 5px; color: white; }
+        .price { font-size: 1.3rem; font-weight: 700; color: var(--neon-green); text-shadow: 0 0 5px rgba(0,255,136,0.3); margin-bottom: 15px; }
+        
+        /* Tombol Beli */
+        .btn { 
+            width: 100%; padding: 10px; border: 1px solid var(--neon-cyan); 
+            border-radius: 8px; background: transparent; color: var(--neon-cyan); 
+            font-weight: 600; cursor: pointer; transition: 0.3s; font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn:hover { background: var(--neon-cyan); color: black; box-shadow: var(--glow); }
+
+        /* Tombol Edit & Hapus */
+        .admin-actions { display: flex; gap: 8px; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;}
+        .btn-edit { background: #334155; color: #fbbf24; border: none; padding: 8px; border-radius: 5px; flex: 1; cursor: pointer; transition:0.3s;}
+        .btn-delete { background: #334155; color: #f87171; border: none; padding: 8px; border-radius: 5px; flex: 1; cursor: pointer; transition:0.3s;}
+        .btn-edit:hover, .btn-delete:hover { background: #475569; }
+
+        /* --- 6. POP-UP KERANJANG (CART) --- */
+        .cart-modal { 
+            display: none; position: fixed; top: 80px; right: 5%; width: 350px; 
+            background: #1e293b; padding: 25px; border-radius: 15px; 
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 50px rgba(0,0,0,0.5); z-index: 101; 
+            color: white;
+        }
+        .cart-modal.active { display: block; animation: slideIn 0.3s; }
+        .cart-item { border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px; margin-bottom: 10px; display: flex; justify-content: space-between;}
+        
+        .btn-checkout { 
+            background: var(--neon-green); width: 100%; padding: 12px; 
+            color: black; border: none; border-radius: 8px; cursor: pointer; 
+            margin-top: 20px; font-weight: bold; font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.4); transition: 0.3s;
+        }
+        .btn-checkout:hover { transform: scale(1.02); box-shadow: 0 0 25px rgba(0, 255, 136, 0.6); }
+
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">CYBER<span style="color:white">GRAIN</span></div>
+        <div class="nav-right">
+            <select class="lang-switch" onchange="changeLanguage(this.value)">
+                <option value="id">🇮🇩 IND</option>
+                <option value="en">🇬🇧 ENG</option>
+            </select>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i> <span class="cart-count" id="count">0</span>
+            </div>
+        </div>
+    </nav>
+
+    <header>
+        <h1 data-lang="heroTitle">LUMBUNG MASA DEPAN</h1>
+        <p data-lang="heroDesc">Sistem Kontrol Pangan Digital v.3.0</p>
+    </header>
+
+    <div class="admin-panel">
+        <h3><i class="fas fa-terminal"></i> <span data-lang="adminTitle">INPUT PRODUK BARU</span></h3>
+        <div class="form-group">
+            <input type="text" id="inputName" class="form-input" placeholder="Nama Produk">
+            <input type="number" id="inputPrice" class="form-input" placeholder="Harga (Rp)">
+            <input type="text" id="inputImg" class="form-input" placeholder="URL Gambar (Paste Link Disini)">
+        </div>
+        <button class="btn-add" onclick="addProduct()" data-lang="btnAdd">+ TAMBAH DATA</button>
+    </div>
+
+    <div class="container">
+        <div class="product-grid" id="productContainer">
+            </div>
+    </div>
+
+    <div class="cart-modal" id="cartModal">
+        <h3 style="font-family: 'Orbitron'; margin-bottom: 15px; color: var(--neon-cyan);" data-lang="cartTitle">KERANJANG</h3>
+        <div id="cartItems"></div>
+        <div style="margin-top: 20px; font-size: 1.2rem; font-weight: bold; color: var(--neon-green); display:flex; justify-content:space-between;">
+            <span data-lang="total">TOTAL:</span>
+            <span id="totalDisplay">Rp 0</span>
+        </div>
+        <button class="btn-checkout" onclick="checkoutWA()">
+            <i class="fab fa-whatsapp"></i> <span data-lang="btnCheckout">LANJUT KE WA</span>
+        </button>
+    </div>
+
+    <script>
+        /* --- 1. KAMUS BAHASA (DICTIONARY) --- */
+        const translations = {
+            id: {
+                heroTitle: "LUMBUNG MASA DEPAN",
+                heroDesc: "Sistem Kontrol Pangan Digital v.3.0",
+                adminTitle: "INPUT PRODUK BARU",
+                btnAdd: "+ TAMBAH DATA",
+                cartTitle: "KERANJANG",
+                total: "TOTAL:",
+                btnCheckout: "LANJUT KE WA",
+                btnBuy: "BELI",
+                placeholderName: "Nama Produk",
+                placeholderPrice: "Harga (Rp)",
+                placeholderImg: "URL Gambar (Paste Link)",
+                emptyCart: "// KOSONG //",
+                alertEmpty: "Sistem Eror: Data tidak lengkap!",
+                alertCartEmpty: "Keranjang Kosong!",
+                confirmDelete: "PERINGATAN: Hapus data ini permanen?",
+                promptName: "Update Nama Sistem:",
+                promptPrice: "Update Harga Sistem:",
+                waIntro: "Halo Admin CyberGrain, saya mau pesan akses pangan:"
+            },
+            en: {
+                heroTitle: "FUTURE GRANARY",
+                heroDesc: "Digital Food Control System v.3.0",
+                adminTitle: "INPUT NEW PRODUCT",
+                btnAdd: "+ ADD DATA",
+                cartTitle: "CART SYSTEM",
+                total: "TOTAL:",
+                btnCheckout: "PROCEED TO WA",
+                btnBuy: "ADD TO CART",
+                placeholderName: "Product Name",
+                placeholderPrice: "Price (IDR)",
+                placeholderImg: "Image URL (Paste Link)",
+                emptyCart: "// EMPTY //",
+                alertEmpty: "System Error: Incomplete Data!",
+                alertCartEmpty: "Cart System Empty!",
+                confirmDelete: "WARNING: Delete permanent?",
+                promptName: "Update System Name:",
+                promptPrice: "Update System Price:",
+                waIntro: "Hello Admin CyberGrain, requesting food access:"
+            }
+        };
+
+        let currentLang = 'id'; // Bahasa Default
+
+        /* --- 2. DATA AWAL PRODUK --- */
+        let products = [
+            { id: 1, name: "Beras Raja Lele 5kg", price: 65000, img: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400" },
+            { id: 2, name: "Minyak Sunco 2L", price: 38000, img: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400" },
+            { id: 3, name: "Beras Pandan Wangi", price: 125000, img: "https://images.unsplash.com/photo-1536304993881-ffc028dbc87e?w=400" }
+        ];
+        let cart = [];
+
+        /* --- 3. FUNGSI UTAMA (CRUD) --- */
+        
+        // READ: Menampilkan Produk
+        function renderProducts() {
+            const container = document.getElementById('productContainer');
+            container.innerHTML = ''; 
+            const t = translations[currentLang];
+
+            products.forEach((item) => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="${item.img}" onerror="this.src='https://via.placeholder.com/400x300/0f172a/00f3ff?text=No+Signal'">
+                        </div>
+                        <div class="card-body">
+                            <h4>${item.name}</h4>
+                            <div class="price">Rp ${item.price.toLocaleString('id-ID')}</div>
+                            
+                            <button class="btn" onclick="addToCart(${item.id})">
+                                ${t.btnBuy}
+                            </button>
+
+                            <div class="admin-actions">
+                                <button class="btn-edit" onclick="editProduct(${item.id})"><i class="fas fa-pen"></i></button>
+                                <button class="btn-delete" onclick="deleteProduct(${item.id})"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // CREATE: Tambah Produk
+        function addProduct() {
+            const t = translations[currentLang];
+            const name = document.getElementById('inputName').value;
+            const price = document.getElementById('inputPrice').value;
+            let img = document.getElementById('inputImg').value;
+
+            if (name === '' || price === '') return alert(t.alertEmpty);
+            // Jika kolom gambar kosong, pakai gambar default
+            if(img === '') img = 'https://via.placeholder.com/400x300/0f172a/00f3ff?text=No+Signal';
+
+            const newProduct = { id: Date.now(), name: name, price: parseInt(price), img: img };
+            products.push(newProduct);
+            renderProducts();
+            
+            // Reset Form
+            document.getElementById('inputName').value = '';
+            document.getElementById('inputPrice').value = '';
+            document.getElementById('inputImg').value = '';
+        }
+
+        // UPDATE: Edit Produk
+        function editProduct(id) {
+            const t = translations[currentLang];
+            const product = products.find(p => p.id === id);
+            const newName = prompt(t.promptName, product.name);
+            const newPrice = prompt(t.promptPrice, product.price);
+
+            if (newName && newPrice) {
+                product.name = newName;
+                product.price = parseInt(newPrice);
+                renderProducts();
+            }
+        }
+
+        // DELETE: Hapus Produk
+        function deleteProduct(id) {
+            const t = translations[currentLang];
+            if(confirm(t.confirmDelete)) {
+                products = products.filter(p => p.id !== id);
+                renderProducts();
+            }
+        }
+
+        /* --- 4. FUNGSI KERANJANG --- */
+        function addToCart(id) {
+            const item = products.find(p => p.id === id);
+            cart.push(item);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const t = translations[currentLang];
+            document.getElementById('count').innerText = cart.length;
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('totalDisplay').innerText = 'Rp ' + total.toLocaleString('id-ID');
+            
+            let html = '';
+            cart.forEach(item => {
+                html += `<div class="cart-item">
+                            <span>${item.name}</span>
+                            <span style="color:var(--neon-cyan)">${item.price.toLocaleString('id-ID')}</span>
+                         </div>`;
+            });
+            document.getElementById('cartItems').innerHTML = html || `<p style="color:#64748b; text-align:center;">${t.emptyCart}</p>`;
+            
+            if(cart.length > 0) document.getElementById('cartModal').classList.add('active');
+        }
+
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('active');
+        }
+
+        // CHECKOUT KE WA (NOMOR KAMU: 6282223840304)
+        function checkoutWA() {
+            const t = translations[currentLang];
+            if(cart.length === 0) return alert(t.alertCartEmpty);
+            
+            let message = t.waIntro + "%0A%0A";
+            let total = 0;
+            cart.forEach((item, index) => {
+                message += `${index+1}. ${item.name} - ${item.price.toLocaleString('id-ID')}%0A`;
+                total += item.price;
+            });
+            message += `%0A*TOTAL: Rp ${total.toLocaleString('id-ID')}*`;
+            
+            // LINK WHATSAPP DINAMIS
+            window.open(`https://wa.me/6282223840304?text=${message}`, '_blank');
+        }
+
+        /* --- 5. FUNGSI GANTI BAHASA --- */
+        function changeLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            // Ganti Text Biasa
+            document.querySelectorAll('[data-lang]').forEach(el => {
+                const key = el.getAttribute('data-lang');
+                if (t[key]) el.innerText = t[key];
+            });
+
+            // Ganti Placeholder Input
+            document.getElementById('inputName').placeholder = t.placeholderName;
+            document.getElementById('inputPrice').placeholder = t.placeholderPrice;
+            document.getElementById('inputImg').placeholder = t.placeholderImg;
+
+            // Refresh Tampilan
+            renderProducts();
+            updateCartUI();
+        }
+
+        // Jalankan saat pertama buka
+        renderProducts();
+
+        // Tutup modal kalau klik di luar
+        document.addEventListener('click', function(event) {
+            const cartModal = document.getElementById('cartModal');
+            const cartIcon = document.querySelector('.cart-icon');
+            const langSwitch = document.querySelector('.lang-switch');
+            if (!cartModal.contains(event.target) && !cartIcon.contains(event.target) && !langSwitch.contains(event.target)) {
+                cartModal.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
